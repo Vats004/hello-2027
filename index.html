@@ -139,13 +139,13 @@ button.quiet{background:#17304f;color:var(--cream)}
 </section>
 
 <section id="s5">
-  <h2>Will you be my favourite part of 2027?</h2>
+  <h2>Will you be my favourite part of 2027, and a lot more years?</h2>
   <div class="row"><button class="yes">Yes</button><button class="yes">Only if you’re mine</button><button id="may" class="quiet">Let me think</button></div>
   <p id="think" class="hide">Take your time. You’re worth the wait.</p>
 </section>
 
 <section id="s6">
-  <h1>Then 2027 is already my favourite year</h1>
+  <h1>Thanks for existing, Ruchika!</h1>
   <p>Two windows, one very happy boy. Happy New Year, Ruchika.</p>
   <div class="sign">Yours, Shreyansh</div>
   <button id="again" class="quiet">See it again</button>
@@ -233,7 +233,7 @@ b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e
 
 /* rockets */
 let left=3;
-const wishes=[['#ff7d6b','I’ll always fix your mood after roasting you a little'],['#ffd27a','You’ll always get the last bite. Even of dessert.'],['#7fd6d0','I’ll always find excuses to see you, even if it’s the weirdest one or for just 5 mins']];
+const wishes=[['#ff7d6b','I’ll always fix your mood after roasting you a little'],['#ffd27a','I’ll always take you to the best dessert spots, wherever we are'],['#7fd6d0','I’ll always find excuses to see you, even if it’s the weirdest one or for just 5 mins']];
 $('rk').innerHTML=wishes.map(([k],i)=>`<button aria-label="Launch rocket ${i+1}"><svg viewBox="0 0 74 132"><path d="M37 78v52" stroke="#c9a06a" stroke-width="4"/><path d="M22 36h30v52H22z" fill="${k}"/><path d="M42 36h10v52H42z" fill="#000" opacity=".16"/><path d="M16 38L37 6l21 32z" fill="#fff3dc"/><path d="M37 6l21 32H43z" fill="#d9c5a4"/><path d="M22 52l30-9v9l-30 9zM22 72l30-9v9l-30 9z" fill="#fff3dc" opacity=".75"/></svg></button>`).join('');
 [...$('rk').children].forEach((b,i)=>b.onclick=()=>{if(b.disabled)return;b.disabled=true;const r=b.getBoundingClientRect(),me=run;b.classList.add('go');
  setTimeout(()=>{if(me!==run||cur!==4)return;heart(r.left+r.width/2,H*.14,.95,wishes[i][0]);$('wish').textContent=wishes[i][1];if(!--left)setTimeout(()=>{if(me===run)$('n4').classList.remove('hide')},1300)},calm?50:620)});
