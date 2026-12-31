@@ -72,13 +72,14 @@ button.quiet{background:#17304f;color:var(--cream)}
 #hold{width:148px;height:148px;border-radius:50%;padding:0;background:conic-gradient(var(--gold) var(--p,0%),#17304f 0);user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none}
 #hold span{display:grid;place-items:center;width:128px;height:128px;margin:10px;border-radius:50%;background:var(--night);color:var(--cream);font:400 22px/1.15 "Yeseva One",Georgia,serif;pointer-events:none}
 .note{font:500 clamp(25px,6.6vw,31px)/1.28 Caveat,cursive;max-width:13.5em;display:grid;gap:14px;text-align:left}
+.note[hidden]{display:none}
 .note p{max-width:none;opacity:0;transform:translateY(8px);transition:opacity .9s,transform .9s}
 .note p.in{opacity:1;transform:none}
 .rk{display:flex;gap:14px;justify-content:center;align-items:end;height:138px}
 .rk button{background:none;padding:0;width:74px;height:132px;border-radius:12px;transition:transform .7s cubic-bezier(.5,0,.9,.5),opacity .7s}
 .rk button.go{transform:translateY(-75vh);opacity:0;pointer-events:none}
 .rk svg{width:100%;height:100%;display:block}
-#wish{min-height:3.4em;font:400 clamp(23px,6vw,30px)/1.2 "Yeseva One",Georgia,serif;max-width:15em;display:grid;place-items:center}
+#wish{text-wrap:balance;min-height:3.4em;font:400 clamp(23px,6vw,30px)/1.2 "Yeseva One",Georgia,serif;max-width:15em;display:grid;place-items:center}
 .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .sign{font:500 30px/1 Caveat,cursive;color:var(--gold)}
 #wire{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 3s ease-in-out}
@@ -86,6 +87,7 @@ button.quiet{background:#17304f;color:var(--cream)}
 #bulbs circle{opacity:0;transition:opacity .5s}
 .join #bulbs circle{opacity:1}
 @media(max-height:620px){.note{font-size:23px;gap:10px}section{gap:14px;padding-top:44px}.rk{height:110px}.rk button{height:104px}#hold{width:128px;height:128px}#hold span{width:108px;height:108px}}
+@media(max-width:340px) and (max-height:620px){section{padding-top:60px}.note{font-size:20px}#wish{font-size:20px}}
 @media(max-height:460px){section{inset:0;gap:10px;padding-top:12px}.note{font-size:22px;max-width:26em;gap:6px}h1,h2{font-size:30px}#city{height:26%;opacity:.5}.rk{height:88px}.rk button{height:84px}button{min-height:44px;padding:8px 22px}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
 </style></head><body>
@@ -111,12 +113,23 @@ button.quiet{background:#17304f;color:var(--cream)}
 </section>
 
 <section id="s3">
-  <div class="note" id="note">
-    <p>Ruchika,</p>
-    <p>Somewhere in 2026, your name became my favourite notification. I smile at my phone like an idiot, and it’s completely your fault.</p>
-    <p>I don’t know what 2027 has planned. I’m just hoping it looks a lot like you.</p>
+  <div class="note" hidden>
+    <p>Ruchika, you sent me that reel about the biggest plot twist of 2026, and honestly, I don’t think you could have framed it any better.</p>
+    <p>Because you really have been mine.</p>
   </div>
-  <button class="next hide" id="n3">Three promises</button>
+  <div class="note" hidden>
+    <p>We went from 1 to 100 in what felt like no time at all, and somehow, it has all felt so natural.</p>
+    <p>I adore you, I respect you, and I trust you. You tick so many boxes, and more importantly, you bring out feelings I didn’t quite expect to find.</p>
+  </div>
+  <div class="note" hidden>
+    <p>I’m genuinely grateful that you exist and that our paths crossed the way they did.</p>
+    <p>If 2026 had a plot twist, you were undoubtedly mine.</p>
+  </div>
+  <div class="note" hidden>
+    <p>Here’s hoping 2027 brings us a whole lot of happiness, beautiful memories, countless reasons to smile, and something even more special between us.</p>
+    <p>I’m really glad it’s you. ❤️</p>
+  </div>
+  <button class="hide" id="n3">Keep reading</button>
 </section>
 
 <section id="s4">
@@ -188,6 +201,10 @@ let cur=0;
 const go=n=>{$('s'+cur).classList.remove('on');cur=n;$('s'+n).classList.add('on');enter[n]?.(run)};
 const type=async(s,r)=>{for(const ch of s){if(r!==run)return;$('ty').textContent+=ch;await wait(calm?0:52)}};
 const wipe=async r=>{while($('ty').textContent&&r===run){$('ty').textContent=$('ty').textContent.slice(0,-1);await wait(calm?0:20)}};
+const notes=[...document.querySelectorAll('.note')];let pg=0;
+const note=async(n,r)=>{pg=n;notes.forEach((d,i)=>{d.hidden=i!==n;[...d.children].forEach(p=>p.classList.remove('in'))});$('n3').classList.add('hide');$('n3').textContent=n<notes.length-1?'Keep reading':'Three promises';
+ for(const p of notes[n].children){await wait(calm?0:700);if(r!==run)return;p.classList.add('in')}await wait(calm?0:900);if(r===run)$('n3').classList.remove('hide')};
+$('n3').onclick=()=>pg<notes.length-1?note(pg+1,run):go(4);
 const enter={
  async 0(r){$('ty').textContent='';$('who').textContent='Shreyansh is typing…';$('open').classList.add('hide');await wait(700);
   await type('Happy New Year!',r);await wait(650);await wipe(r);
@@ -196,7 +213,7 @@ const enter={
   if(r===run)$('open').classList.remove('hide')},
  1(){$('cnt').textContent='Press and hold';$('hold').style.setProperty('--p','0%')},
  2(){lit=1;const f=()=>burst(W*(.15+.7*Math.random()),H*(.08+.28*Math.random()),70);heart(W/2,H*.17,1.15);setTimeout(f,500);setTimeout(f,900);setTimeout(()=>heart(W*.24,H*.12,.7,'#ffd27a'),1300);setTimeout(()=>heart(W*.78,H*.12,.7,'#fff3dc'),1700)},
- async 3(r){lit=.25;const q=[...$('note').children];q.forEach(p=>p.classList.remove('in'));$('n3').classList.add('hide');for(const p of q){await wait(calm?0:900);if(r!==run)return;p.classList.add('in')}await wait(calm?0:1100);if(r===run)$('n3').classList.remove('hide')},
+ 3(r){lit=.25;note(0,r)},
  4(){lit=0;left=3;$('wish').textContent='Tap a rocket';$('n4').classList.add('hide');[...$('rk').children].forEach(b=>{b.classList.remove('go');b.disabled=false})},
  5(){lit=.2;$('think').classList.add('hide')},
  6(){lit=.8;document.body.classList.add('join');for(let i=0;i<4;i++)setTimeout(()=>heart(W*[.5,.2,.8,.5][i],H*[.12,.1,.1,.12][i],[1.1,.75,.75,1.1][i],cols[i]),i*650)}
@@ -216,7 +233,7 @@ b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e
 
 /* rockets */
 let left=3;
-const wishes=[['#ff7d6b','I’ll make you laugh, even on your worst days'],['#ffd27a','You’ll always get the last bite. Even of dessert.'],['#7fd6d0','I’ll never run out of reasons to talk to you']];
+const wishes=[['#ff7d6b','I’ll always fix your mood after roasting you a little'],['#ffd27a','You’ll always get the last bite. Even of dessert.'],['#7fd6d0','I’ll always find excuses to see you, even if it’s the weirdest one or for just 5 mins']];
 $('rk').innerHTML=wishes.map(([k],i)=>`<button aria-label="Launch rocket ${i+1}"><svg viewBox="0 0 74 132"><path d="M37 78v52" stroke="#c9a06a" stroke-width="4"/><path d="M22 36h30v52H22z" fill="${k}"/><path d="M42 36h10v52H42z" fill="#000" opacity=".16"/><path d="M16 38L37 6l21 32z" fill="#fff3dc"/><path d="M37 6l21 32H43z" fill="#d9c5a4"/><path d="M22 52l30-9v9l-30 9zM22 72l30-9v9l-30 9z" fill="#fff3dc" opacity=".75"/></svg></button>`).join('');
 [...$('rk').children].forEach((b,i)=>b.onclick=()=>{if(b.disabled)return;b.disabled=true;const r=b.getBoundingClientRect(),me=run;b.classList.add('go');
  setTimeout(()=>{if(me!==run||cur!==4)return;heart(r.left+r.width/2,H*.14,.95,wishes[i][0]);$('wish').textContent=wishes[i][1];if(!--left)setTimeout(()=>{if(me===run)$('n4').classList.remove('hide')},1300)},calm?50:620)});
